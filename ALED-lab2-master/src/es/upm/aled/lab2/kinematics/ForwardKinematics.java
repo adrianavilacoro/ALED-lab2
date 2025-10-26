@@ -1,5 +1,7 @@
 package es.upm.aled.lab2.kinematics;
 
+import java.util.List;
+
 import es.upm.aled.lab2.gui.Node;
 
 /**
@@ -26,11 +28,37 @@ public class ForwardKinematics {
 	 */
 	// Public method: returns the root of the position tree
 	public static Node computePositions(Segment root, double originX, double originY) {
-		// TODO: Implemente este método
+		return computePositions(root, originX, originY, 0.0);
 	}
 
 	// Private helper method that implements the recursive algorithm
 	private static Node computePositions(Segment link, double baseX, double baseY, double accumulatedAngle) {
-		// TODO: Implemente este método
+		long startTime = System.nanoTime();
+		double angulo = link.getAngle(); 
+		double anguloActual = accumulatedAngle + angulo; 	
+		List <Segment> hijos = link.getChildren();
+		double coordfinalx = baseX+ link.getLength()*Math.cos(anguloActual);
+		double coordfinaly = baseY + link.getLength()*Math.sin(anguloActual);
+		Node nodoFinSegm = new Node (coordfinalx, coordfinaly);	
+		
+		if (hijos.size()== 0) {
+			long runningTime; 
+		    runningTime = System.nanoTime() - startTime;
+		    System.out.println("Tiempo de computePositions para un segmento con " + link.getChildren().size() + " hijos: "+ runningTime + " nanosegundos");
+			return nodoFinSegm; 
+		}
+		for (int i=0; i< hijos.size(); i++) {
+			Node nodoFinalHijo = computePositions(hijos.get(i), coordfinalx, coordfinaly, anguloActual); 
+			nodoFinSegm.addChild(nodoFinalHijo);
+	
+		}
+		long runningTime = System.nanoTime() - startTime;
+		System.out.println("Tiempo de computePositions para un segmento con " + link.getChildren().size() + " hijos: " + runningTime + " nanosegundos");
+		return  nodoFinSegm;
+		 
+		
+			
+		
+	
 	}
 }

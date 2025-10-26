@@ -47,6 +47,18 @@ public class SkeletonVisualizer {
 		Segment rightForearm = new Segment(70, Math.toRadians(20));
 		leftUpperArm.addChild(leftForearm);
 		rightUpperArm.addChild(rightForearm);
+		Segment leftHandDedo1 = new Segment(15, Math.toRadians(-10));
+		Segment leftHandDedo2 = new Segment(15, Math.toRadians(60));
+		Segment leftHandDedo3 = new Segment(15, Math.toRadians(-120));
+		Segment rightHandDedo1 = new Segment(15, Math.toRadians(20));
+		Segment rightHandDedo2 = new Segment(15, Math.toRadians(300));
+		Segment rightHandDedo3 = new Segment(15, Math.toRadians(120));
+		leftForearm.addChild(leftHandDedo1);
+		leftForearm.addChild(leftHandDedo2);
+		leftForearm.addChild(leftHandDedo3);
+		rightForearm.addChild(rightHandDedo1);
+		rightForearm.addChild(rightHandDedo2);
+		rightForearm.addChild(rightHandDedo3);
 		// Legs
 		Segment leftThigh = new Segment(100, Math.toRadians(120));
 		Segment rightThigh = new Segment(100, Math.toRadians(60));
